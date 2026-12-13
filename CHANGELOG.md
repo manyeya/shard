@@ -8,7 +8,10 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Every releas
 
 ## [Unreleased]
 
-Nothing yet.
+### Security
+
+- Dependencies updated past published security advisories: tokio, url, serde_json,
+  curve25519-dalek, and rusqlite 0.41, which bundles a patched SQLite.
 
 ## [0.2.0] - 2026-11-13
 

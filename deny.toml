@@ -14,7 +14,12 @@ targets = [
 
 [advisories]
 # The RustSec advisory database (the default).
-ignore = []
+ignore = [
+    # chrono is marked unmaintained with no successor release. Shard only reads the local hour and
+    # minute with it (src/queue.rs), and GPUI's crates pull it in anyway, so dropping it alone
+    # wouldn't take it out of the tree. Revisit when gpui-kit moves off it.
+    { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained; no safe upgrade, still used by gpui-kit" },
+]
 yanked = "warn"
 # Fail on unmaintained crates Shard depends on directly. Ones deeper in the tree (mostly GPUI's)
 # don't fail the check, since only their maintainers can replace them.
